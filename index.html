@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSSB - Hilal Sportif Sidi Bernoussi Handball</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1b64a3;
+            --primary-orange: #e49a39;
+            --dark-blue: #144f82;
+            --light-blue: #3d8bc9;
+            --text-dark: #2c3e50;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+
+            --primary-color: #1b64a3;
+            --secondary-color: #e49a39;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 0;
+            padding: 0 ;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            background-color: #ffffff;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* garde une belle proportion dans le cercle */
+            width: 80px;
+            height: 80px;
+            border: #ffffff;
+            border-radius: 50%;
+            margin-left: 100%;
+        }
+
+
+        .logo-text {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-orange);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section avec Animation */
+        .hero {
+            margin-top: 0px;
+            background-image: url('./images/0028.jpg'); /* ton image */
+            background-size: cover;       /* l’image couvre toute la zone */
+            background-position: center;  /* centrage parfait */
+            background-repeat: no-repeat; /* évite la répétition */
+            color: white;
+            padding: 120px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Section avec Animation */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem auto;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-orange));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Galerie d'images Hero */
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-orange));
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-image::before {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.3;
+        }
+
+        .image-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 1.5rem 1rem 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .image1 {
+         background-image: url('./images/0030.jpg');
+         background-size: cover;  
+         background-position: center; 
+         background-repeat: no-repeat; 
+        }
+
+        .image3 {
+            background-image: url('images/0029.jpg');
+            background-size: cover;  
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+
+        .image2 {
+            background-image: url('images/0025.jpg');
+            background-size: cover;  
+            background-position: center; 
+            background-repeat: no-repeat; 
+        }
+
+        /* Vision Section avec Images */
+        .vision-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .vision-image-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+        }
+
+        .vision-image-box::before {
+            content: '🏆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            opacity: 0.2;
+        }
+
+        .vision-text {
+            padding: 2rem;
+        }
+
+        .vision-text h3 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .vision-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .vision-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(27, 100, 163, 0.3);
+        }
+
+        .highlight-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Teams Gallery */
+        .teams-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .team-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .team-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info .category {
+            color: var(--primary-orange);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .team-info .players {
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Infrastructure avec Images */
+        .facilities-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 4rem;
+        }
+
+        .facility-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .facility-section:nth-child(even) {
+            direction: rtl;
+        }
+
+        .facility-section:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .facility-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .facility-image {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--light-blue), var(--primary-orange));
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .facility-image.large {
+            grid-column: span 2;
+        }
+
+        .facility-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .facility-content h3 {
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .facility-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .facility-list li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-orange);
+            transition: all 0.3s;
+        }
+
+        .facility-list li:hover {
+            transform: translateX(10px);
+            background: linear-gradient(90deg, var(--bg-light), rgba(228, 154, 57, 0.1));
+        }
+
+        .facility-list li::before {
+            content: "✓";
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .location-info strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-orange);
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            min-height: 600px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            animation: fadeInScale 0.5s ease;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item::before {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem 1rem 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .gallery-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .pagination-btn {
+            padding: 1rem 1.5rem;
+            background: white;
+            border: 2px solid var(--primary-blue);
+            border-radius: 10px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-number {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 2px solid var(--primary-blue);
+            border-radius: 10px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .page-number:hover,
+        .page-number.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .gallery-info {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Palmares Section */
+        .palmares-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, rgba(27, 100, 163, 0.1), rgba(228, 154, 57, 0.1));
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-orange);
+            transition: all 0.3s;
+        }
+
+        .achievement:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .achievement-icon {
+            font-size: 4rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .achievement-content h3 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-content p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Partnership Section */
+        .partnership-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+        }
+
+        .partnership-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 3rem auto;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .benefit-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form-wrapper {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .contact-form-wrapper h3 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(228, 154, 57, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .contact-info-wrapper {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .contact-info-wrapper h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-orange);
+        }
+
+        .contact-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue), #0d3554);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(228, 154, 57, 0.4);
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .vision-container,
+            .facility-section,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facility-images {
+                grid-template-columns: 1fr;
+            }
+
+            .facility-image.large {
+                grid-column: span 1;
+            }
+
+            .teams-gallery,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/212614203155" 
+       target="_blank" 
+       style="position: fixed; bottom: 20px; left: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; z-index: 999; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; animation: whatsappPulse 2s infinite;"
+       title="Contactez-nous sur WhatsApp">
+        <svg style="width: 35px; height: 35px; fill: white;" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+        </svg>
+    </a>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo-circle">
+                    <img src="./images/Logo.png" alt="Logo HSSB" class="logo-img">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#equipes">Équipes</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#infrastructure">Infrastructure</a></li>
+                    <li><a href="#palmares">Palmarès</a></li>
+                    <li><a href="#partenariat">Partenariat</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <h1>Hilal Sportif Sidi Bernoussi</h1>
+            <p class="subtitle">HSSB - Club de Handball</p>
+            <p>Excellence, Passion et Esprit d'Équipe depuis 2017</p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number">180</span>
+                    <span class="stat-label">Licenciés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Équipes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">+32</span>
+                    <span class="stat-label">Matchs/Saison</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">+4000</span>
+                    <span class="stat-label">Spectateurs/An</span>
+                </div>
+            </div>
+
+            <div class="hero-gallery">
+                <div class="hero-image image1">
+                    <div class="image-label">Équipe Seniors en Action</div>
+                </div>
+                <div class="hero-image image2">
+                    <div class="image-label">Nos Jeunes Talents</div>
+                </div>
+                <div class="hero-image image3">
+                    <div class="image-label">Salle Omnisports</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- À Propos Section -->
+    <section id="apropos" style="background: var(--bg-light);">
+        <h2 class="section-title fade-in">Vision - Valeur - Mission</h2>
+        <p class="section-subtitle fade-in">Un club familial animé d'une énergie intarissable depuis 2017</p>
+        
+        <div class="vision-container">
+            <div class="vision-image-box fade-in">
+                <img src="./images/0031.jpg" alt="">
+            </div>
+            
+            <div class="vision-text fade-in">
+                <h3>🎯 Notre Vision</h3>
+                <p>Depuis de belle lurette, le handball a toujours constitué un sport qui permet d'inculquer aux jeunes le goût de l'effort, de la compétition et de la solidarité dans un contexte convivial où la notion de plaisir doit toujours être présente.</p>
+                <p>Dans ce cadre, Al Hilal Sportif Sidi Bernoussi de handball s'efforce depuis sa fondation en 2017 au quotidien de s'inscrire dans ce registre tout en s'évertuant à obtenir les meilleurs résultats possibles.</p>
+            </div>
+        </div>
+
+        <div class="vision-container" style="margin-top: 4rem;">
+            <div class="vision-text fade-in">
+                <h3>🎖️ Notre Mission</h3>
+                <p>L'association HSSB a pour but de mettre en place une équipe de niveau, afin de participer aux championnats régionaux et nationaux les plus élevés.</p>
+                <p>Nous permettons aux jeunes de former une équipe homogène où chacun trouvera sa place et son épanouissement ainsi que représentera sa région et y être un symbole de succès.</p>
+                
+                <div class="highlight-box">
+                    <h4>🏆 Succès Remarquable</h4>
+                    <p style="color: #ffffff;">Notre association sportive connait des résultats très flatteurs en catégorie séniors, avec une montée en première division, et ce, en seulement 1 an d'existence.</p>
+                </div>
+            </div>
+            
+            <div class="vision-image-box fade-in">
+                <img src="./images/0028.jpg" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- Équipes Section -->
+    <section id="equipes">
+        <h2 class="section-title fade-in">Nos Équipes</h2>
+        <p class="section-subtitle fade-in">6 équipes compétitives de l'école de handball aux séniors</p>
+        
+        <div class="teams-gallery">
+            <div class="team-card fade-in">
+                <div class="team-image">⚽</div>
+                <div class="team-info">
+                    <h3>École -12 ans</h3>
+                    <p class="category">2010/2011</p>
+                    <p class="players">Formation de base • Découverte du handball</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-image">🤾</div>
+                <div class="team-info">
+                    <h3>École -13 ans</h3>
+                    <p class="category">2008/2009</p>
+                    <p class="players">Apprentissage technique • Esprit d'équipe</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-image">🏅</div>
+                <div class="team-info">
+                    <h3>Équipe -14 ans</h3>
+                    <p class="category">2006/2007</p>
+                    <p class="players">Développement tactique • Compétition</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-image">🎯</div>
+                <div class="team-info">
+                    <h3>Équipe -18 ans</h3>
+                    <p class="category">2004/2005</p>
+                    <p class="players">Préparation élite • Perfectionnement</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-image">🏆</div>
+                <div class="team-info">
+                    <h3>Équipe Seniors</h3>
+                    <p class="category">1ère Division</p>
+                    <p class="players">Excellence sportive • Représentation régionale</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-image">💪</div>
+                <div class="team-info">
+                    <h3>Équipe Féminine</h3>
+                    <p class="category">En développement</p>
+                    <p class="players">Handball féminin • Projet d'avenir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Video Section -->
+    <section id="video" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); padding: 80px 2rem">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Vivez Notre Challenge & Notre Énergie</h2>
+            <p style="color: white; font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">
+                Plongez dans l'univers passionnant du handball avec le HSSB - Ressentez notre détermination et notre esprit combatif
+            </p>
+            
+            <div style="position: relative; max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                <!-- Conteneur Vidéo -->
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; background: #000;">
+                    <!-- Remplacez le lien ci-dessous par votre vidéo YouTube ou locale -->
+                    <iframe 
+                        src="./images/video.MP4" 
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: white"
+                        title="Vidéo HSSB Handball - Notre Passion"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Points Forts -->
+            <div style="display: flex; justify-content: center; gap: 4rem; margin-top: 3rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary-color);">💪</div>
+                    <p style="color: white; margin-top: 0.5rem; font-weight: 500;">Force & Endurance</p>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Dépassement de soi</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary-color);">🔥</div>
+                    <p style="color: white; margin-top: 0.5rem; font-weight: 500;">Passion & Intensité</p>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Vivre sa passion</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary-color);">🤝</div>
+                    <p style="color: white; margin-top: 0.5rem; font-weight: 500;">Esprit d'Équipe</p>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Unis pour gagner</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary-color);">🎯</div>
+                    <p style="color: white; margin-top: 0.5rem; font-weight: 500;">Excellence Sportive</p>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">Viser la victoire</p>
+                </div>
+            </div>
+            
+            <!-- Message Inspirant -->
+            <div style="margin: 3rem auto; max-width: 700px;">
+                <p style="color: white; font-size: 1.1rem; line-height: 1.8; font-style: italic;">
+                    "Chaque entraînement, chaque match, chaque victoire forge notre identité. 
+                    Nous sommes plus qu'une équipe, nous sommes une famille unie par la passion du handball."
+                </p>
+            </div>
+            
+            <!-- Bouton d'Action -->
+            <div style="margin-top: 2rem;">
+                <a href="#partenariat" 
+                   style="display: inline-block; background: white; color: var(--primary-color); padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-size: 1.1rem; font-weight: bold; transition: all 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.2);"
+                   onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.3)';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.2)';">
+                    Rejoignez Notre Aventure
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie Photos Section -->
+    <section id="galerie" style="background: var(--bg-light);">
+        <h2 class="section-title fade-in">Galerie Photos</h2>
+        <p class="section-subtitle fade-in">Découvrez l'atmosphère et l'esprit de notre club</p>
+        
+        <div class="photo-gallery">
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Page 1 - Matchs -->
+                <div class="gallery-item" data-label="Match Seniors - Championnat 1ère Division">
+                    <div class="gallery-icon">🏐</div>
+                </div>
+                <div class="gallery-item" data-label="Action de jeu - Attaque rapide">
+                    <div class="gallery-icon">⚡</div>
+                </div>
+                <div class="gallery-item" data-label="Défense solide - Match crucial">
+                    <div class="gallery-icon">🛡️</div>
+                </div>
+                <div class="gallery-item" data-label="Tir au but - Moment décisif">
+                    <div class="gallery-icon">🎯</div>
+                </div>
+                <div class="gallery-item" data-label="Victoire éclatante - Célébration">
+                    <div class="gallery-icon">🏆</div>
+                </div>
+                <div class="gallery-item" data-label="Match à domicile - Salle comble">
+                    <div class="gallery-icon">🏟️</div>
+                </div>
+
+                <!-- Page 2 - Entraînements -->
+                <div class="gallery-item" data-label="Entraînement École -12 ans">
+                    <div class="gallery-icon">👦</div>
+                </div>
+                <div class="gallery-item" data-label="Session technique Seniors">
+                    <div class="gallery-icon">💪</div>
+                </div>
+                <div class="gallery-item" data-label="Exercices tactiques -14 ans">
+                    <div class="gallery-icon">🎓</div>
+                </div>
+                <div class="gallery-item" data-label="Préparation physique intensive">
+                    <div class="gallery-icon">🏋️</div>
+                </div>
+                <div class="gallery-item" data-label="Travail de précision au tir">
+                    <div class="gallery-icon">🎯</div>
+                </div>
+                <div class="gallery-item" data-label="Entraînement jeunes -18 ans">
+                    <div class="gallery-icon">⭐</div>
+                </div>
+
+                <!-- Page 3 - Équipes -->
+                <div class="gallery-item" data-label="Équipe Seniors - Photo officielle 2024">
+                    <div class="gallery-icon">📸</div>
+                </div>
+                <div class="gallery-item" data-label="École -12 ans - Nouvelle génération">
+                    <div class="gallery-icon">👥</div>
+                </div>
+                <div class="gallery-item" data-label="Équipe -14 ans - Talents prometteurs">
+                    <div class="gallery-icon">🌟</div>
+                </div>
+                <div class="gallery-item" data-label="Cadets -18 ans - Future élite">
+                    <div class="gallery-icon">🚀</div>
+                </div>
+                <div class="gallery-item" data-label="Staff technique et entraîneurs">
+                    <div class="gallery-icon">👨‍🏫</div>
+                </div>
+                <div class="gallery-item" data-label="Bureau directeur du club">
+                    <div class="gallery-icon">💼</div>
+                </div>
+
+                <!-- Page 4 - Infrastructure -->
+                <div class="gallery-item" data-label="Salle Omnisports Sidi Bernoussi">
+                    <div class="gallery-icon">🏟️</div>
+                </div>
+                <div class="gallery-item" data-label="Espace Sportif HIKAMOU">
+                    <div class="gallery-icon">🏢</div>
+                </div>
+                <div class="gallery-item" data-label="Terrain de handball extérieur">
+                    <div class="gallery-icon">🏐</div>
+                </div>
+                <div class="gallery-item" data-label="Vestiaires et installations">
+                    <div class="gallery-icon">🚿</div>
+                </div>
+                <div class="gallery-item" data-label="Espace administration du club">
+                    <div class="gallery-icon">🏛️</div>
+                </div>
+                <div class="gallery-item" data-label="Matériel sportif moderne">
+                    <div class="gallery-icon">⚽</div>
+                </div>
+
+                <!-- Page 5 - Événements -->
+                <div class="gallery-item" data-label="Victoire en Championnat - Montée D1">
+                    <div class="gallery-icon">🎉</div>
+                </div>
+                <div class="gallery-item" data-label="Célébration d'équipe - Titre">
+                    <div class="gallery-icon">🎊</div>
+                </div>
+                <div class="gallery-item" data-label="Supporters et Ambiance">
+                    <div class="gallery-icon">📣</div>
+                </div>
+                <div class="gallery-item" data-label="Remise de trophée - Cérémonie">
+                    <div class="gallery-icon">🏅</div>
+                </div>
+                <div class="gallery-item" data-label="Journée portes ouvertes">
+                    <div class="gallery-icon">🎈</div>
+                </div>
+                <div class="gallery-item" data-label="Tournoi amical - Convivialité">
+                    <div class="gallery-icon">🤝</div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+                <button class="pagination-btn" id="prevBtn">
+                    ⬅️ Précédent
+                </button>
+                
+                <div class="pagination-numbers" id="paginationNumbers">
+                    <!-- Les numéros de page seront générés par JavaScript -->
+                </div>
+                
+                <button class="pagination-btn" id="nextBtn">
+                    Suivant ➡️
+                </button>
+            </div>
+
+            <div class="gallery-info" id="galleryInfo">
+                <!-- Info sur les photos affichées -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Infrastructure Section -->
+    <section id="infrastructure">
+        <h2 class="section-title fade-in">Nos Terrains</h2>
+        <p class="section-subtitle fade-in">Des infrastructures de qualité pour nos athlètes</p>
+        
+        <div class="facilities-container">
+            <div class="facility-section fade-in">
+                <div class="facility-images">
+                    <div class="facility-image large">
+                        <img src="./images/00014.jpg" alt="">
+                    </div>
+                    <div class="facility-image small">
+                        <img src="./images/0026.jpg" alt="">
+                    </div>
+                    <div class="facility-image small">
+                        <img src="./images/00013.jpg" alt="">
+                    </div>
+                </div>
+                
+                <div class="facility-content">
+                    <h3>Espace Sportif HIKAMOU</h3>
+                    <ul class="facility-list">
+                        <li>Terrain de handball professionnel</li>
+                        <li>Terrain de basket-ball et volley-ball</li>
+                        <li>Espace de pétanque</li>
+                        <li>Administration et vestiaires équipés</li>
+                    </ul>
+                    <div class="location-info">
+                        <strong>📍 Localisation</strong>
+                        <p>Quartier Hay Tarik Al Kheir, sur la bande autoroute Rabat-Casa</p>
+                        <strong style="margin-top: 1rem;">🚗 Visibilité</strong>
+                        <p>Trafic moyen : 9.400 véhicules par jour</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="facility-section fade-in">
+                <div class="facility-images">
+                    <div class="facility-image large">🏢</div>
+                    <div class="facility-image">💺</div>
+                    <div class="facility-image">💡</div>
+                </div>
+                
+                <div class="facility-content">
+                    <h3>Salle Omnisports Sidi Bernoussi</h3>
+                    <ul class="facility-list">
+                        <li>Salle couverte climatisée</li>
+                        <li>Capacité : +300 spectateurs</li>
+                        <li>Équipements sportifs modernes</li>
+                        <li>Éclairage professionnel</li>
+                    </ul>
+                    <div class="location-info">
+                        <strong>📍 Adresse</strong>
+                        <p>Boulevard Ahmed Ahrass, Sidi Bernoussi</p>
+                        <strong style="margin-top: 1rem;">👥 Affluence</strong>
+                        <p>+4000 spectateurs par an</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Palmarès Section -->
+    <section id="palmares" style="background: var(--bg-light);">
+        <h2 class="section-title fade-in">Notre Palmarès</h2>
+        <p class="section-subtitle fade-in">Des résultats remarquables en quelques années</p>
+        
+        <div class="palmares-container fade-in">
+            <div class="achievement">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-content">
+                    <h3>Montée en 1ère Division</h3>
+                    <p>Équipe Seniors - En seulement 1 an d'existence de la catégorie</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">⭐</div>
+                <div class="achievement-content">
+                    <h3>Excellence Jeunes</h3>
+                    <p>Formation de 180 licenciés répartis sur 6 équipes compétitives</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">📈</div>
+                <div class="achievement-content">
+                    <h3>Croissance Rapide</h3>
+                    <p>Développement continu depuis 2017 avec des résultats très flatteurs</p>
+                </div>
+            </div>
+
+            <div class="achievement">
+                <div class="achievement-icon">👥</div>
+                <div class="achievement-content">
+                    <h3>Engagement Communautaire</h3>
+                    <p>+4000 spectateurs par an et forte présence dans la région</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenariat Section -->
+    <section id="partenariat" class="partnership-section">
+        <h2 class="section-title fade-in" style="color: white;">Devenir Partenaire</h2>
+        <p class="section-subtitle fade-in" style="color: rgba(255,255,255,0.9);">
+            Participez à l'aventure du Hilal Sportif Sidi Bernoussi du Handball !
+        </p>
+        
+        <div class="partnership-benefits">
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">🎯</span>
+                <h3>Visibilité Maximale</h3>
+                <p>Votre marque sur nos maillots, dans nos stades et lors de +32 matchs par saison</p>
+            </div>
+
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">👥</span>
+                <h3>Audience Large</h3>
+                <p>+4000 spectateurs par an et 9.400 véhicules/jour devant notre terrain principal</p>
+            </div>
+
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">🤝</span>
+                <h3>Réseau Professionnel</h3>
+                <p>Accès à nos événements, networking avec les autorités locales et sponsors</p>
+            </div>
+
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">⭐</span>
+                <h3>Impact Social</h3>
+                <p>Contribuez au développement de 180 jeunes et au sport dans la région</p>
+            </div>
+
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">📈</span>
+                <h3>Image Positive</h3>
+                <p>Associez votre marque à nos succès sportifs et à l'excellence</p>
+            </div>
+
+            <div class="benefit-card fade-in">
+                <span class="benefit-icon">🏆</span>
+                <h3>Équipe Performante</h3>
+                <p>Soutenez une équipe en 1ère division avec un parcours remarquable</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background: var(--bg-light);">
+        <h2 class="section-title fade-in">Contactez-Nous</h2>
+        <p class="section-subtitle fade-in">Nous serions ravis d'échanger avec vous sur les opportunités de partenariat</p>
+        
+        <div class="contact-container">
+            <div class="contact-form-wrapper fade-in">
+                <h3>Formulaire de Contact</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="company">Entreprise *</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Personne de Contact *</label>
+                        <input type="text" id="contact" name="contact" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Envoyer la Proposition</button>
+                </form>
+            </div>
+
+            <div class="contact-info-wrapper fade-in">
+                <h3>Nos Coordonnées</h3>
+                
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <p>hilalsidibernoussi@gmail.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Président</strong>
+                    <p>06 14 20 31 55</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Secrétaire Général</strong>
+                    <p>06 68 45 47 88</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Trésorier</strong>
+                    <p>06 60 11 34 91</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Adresse</strong>
+                    <p>Maison des jeunes Al Qods Bernoussi<br>Casablanca, Maroc</p>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Réseaux Sociaux</strong>
+                    <p>Hilal Sidi Bernoussi Handball</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="./images/Logo.png" alt="Logo HSSB" class="logo-img" style="width: 80px; height: 80px;">
+            </div>
+            <h3>Hilal Sportif Sidi Bernoussi</h3>
+            <p>Club de Handball fondé en 2017</p>
+            <p style="font-size: 1rem; opacity: 0.8;">Excellence • Passion • Esprit d'Équipe</p>
+            
+            <div class="social-links" style="display: flex; gap: 12px; align-items: center;">
+                <a href="#" title="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1 
+                        .9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3h-1.9v7A10 10 0 0 0 22 12"/>
+                    </svg>
+                </a>
+
+                <a href="#" title="Instagram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 
+                        5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm6.5-.9a1.1 
+                        1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/>
+                    </svg>
+                </a>
+
+                <a href="#" title="Twitter">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22 5.8c-.8.4-1.7.6-2.6.8a4.5 4.5 0 0 0 2-2.5c-.9.6-1.9 1-3 1.2A4.5 
+                        4.5 0 0 0 12 9.5a12.7 12.7 0 0 1-9.3-4.7A4.6 4.6 0 0 0 4 11.2a4.4 4.4 
+                        0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4c-.5.2-1 .2-1.6.1a4.6 4.6 0 0 0 
+                        4.3 3.2A9 9 0 0 1 2 18.5a12.7 12.7 0 0 0 6.9 2"/>
+                    </svg>
+                </a>
+
+                <a href="#" title="YouTube">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 15l5.2-3L10 9v6zm12-3c0-2-.2-3.5-.6-4.7-.3-1-1.2-1.8-2.2-2C17.4 
+                        5 12 5 12 5s-5.4 0-7.2.3c-1 .2-1.9 1-2.2 2C2.2 8.5 2 10 2 12s.2 3.5.6 
+                        4.7c.3 1 1.2 1.8 2.2 2C6.6 19 12 19 12 19s5.4 0 7.2-.3c1-.2 1.9-1 
+                        2.2-2 .4-1.2.6-2.7.6-4.7z"/>
+                    </svg>
+                </a>
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>© 2024 HSSB - Hilal Sportif Sidi Bernoussi Handball</p>
+                <p style="margin-top: 0.5rem;">Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre intérêt! Nous vous contacterons bientôt pour discuter de votre proposition de partenariat.');
+            this.reset();
+        });
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Gallery hover effects
+        document.querySelectorAll('.team-card, .hero-image').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // === GALLERY PAGINATION ===
+        const itemsPerPage = 6;
+        let currentPage = 1;
+        let allItems = [];
+
+        // Initialiser la galerie
+        function initGallery() {
+            allItems = Array.from(document.querySelectorAll('.gallery-item'));
+            updateGallery();
+        }
+
+        // Mettre à jour l'affichage de la galerie
+        function updateGallery() {
+            const totalPages = Math.ceil(allItems.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+
+            // Cacher tous les items
+            allItems.forEach(item => {
+                item.classList.add('hidden');
+            });
+
+            // Afficher uniquement les items de la page courante
+            allItems.forEach((item, index) => {
+                if (index >= startIndex && index < endIndex) {
+                    item.classList.remove('hidden');
+                }
+            });
+
+            // Mettre à jour la pagination
+            updatePagination(totalPages);
+            
+            // Mettre à jour les infos
+            updateGalleryInfo(startIndex, endIndex);
+
+            // Scroll vers la galerie
+            if (currentPage > 1) {
+                document.getElementById('galerie').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }
+        }
+
+        // Mettre à jour la pagination
+        function updatePagination(totalPages) {
+            const paginationNumbers = document.getElementById('paginationNumbers');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // Désactiver/activer les boutons
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+            // Générer les numéros de page
+            paginationNumbers.innerHTML = '';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                // Afficher toutes les pages si moins de 7, sinon avec ellipses
+                if (totalPages <= 7 || 
+                    i === 1 || 
+                    i === totalPages || 
+                    (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = 'page-number';
+                    pageBtn.textContent = i;
+                    if (i === currentPage) {
+                        pageBtn.classList.add('active');
+                    }
+                    pageBtn.addEventListener('click', () => {
+                        currentPage = i;
+                        updateGallery();
+                    });
+                    paginationNumbers.appendChild(pageBtn);
+                } else if (
+                    (i === currentPage - 2 || i === currentPage + 2) && 
+                    totalPages > 7
+                ) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    ellipsis.style.padding = '0 0.5rem';
+                    ellipsis.style.color = 'var(--text-light)';
+                    paginationNumbers.appendChild(ellipsis);
+                }
+            }
+        }
+
+        // Mettre à jour les infos de la galerie
+        function updateGalleryInfo(startIndex, endIndex) {
+            const galleryInfo = document.getElementById('galleryInfo');
+            const showing = Math.min(endIndex, allItems.length) - startIndex;
+            const total = allItems.length;
+            
+            galleryInfo.textContent = `Affichage de ${startIndex + 1} à ${Math.min(endIndex, total)} sur ${total} photo(s)`;
+        }
+
+        // Boutons précédent/suivant
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                updateGallery();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            const totalPages = Math.ceil(allItems.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                updateGallery();
+            }
+        });
+
+        // Initialiser au chargement de la page
+        document.addEventListener('DOMContentLoaded', initGallery);
+
+        // Support du clavier pour la pagination
+        document.addEventListener('keydown', (e) => {
+            const totalPages = Math.ceil(allItems.length / itemsPerPage);
+            
+            if (e.key === 'ArrowLeft' && currentPage > 1) {
+                currentPage--;
+                updateGallery();
+            } else if (e.key === 'ArrowRight' && currentPage < totalPages) {
+                currentPage++;
+                updateGallery();
+            }
+        });
+    </script>
+</body>
+</html>
